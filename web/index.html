@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="AUREL — an audio-first personal AI companion for the Bluetooth earbuds you already own.">
+  <meta name="theme-color" content="#08080A">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AUREL">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>AUREL — Hear differently.</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #08080A;
+    }
+    #aurel-boot {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background:
+        radial-gradient(circle at 70% 12%, rgba(217, 184, 115, 0.10), transparent 42%),
+        #08080A;
+      color: #F3EFE6;
+      pointer-events: none;
+      transition: opacity 400ms ease;
+    }
+    #aurel-boot .mark {
+      width: 74px;
+      height: 74px;
+      border: 1px solid rgba(217, 184, 115, 0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    #aurel-boot .bar {
+      width: 3px;
+      border-radius: 4px;
+      background: #D9B873;
+    }
+    #aurel-boot .word {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 24px;
+      letter-spacing: 0.32em;
+      padding-left: 0.32em;
+    }
+    #aurel-boot .tag {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: #7D796F;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div id="aurel-boot" aria-label="AUREL is loading">
+    <div class="mark" aria-hidden="true">
+      <span class="bar" style="height: 16px"></span>
+      <span class="bar" style="height: 28px"></span>
+      <span class="bar" style="height: 38px"></span>
+      <span class="bar" style="height: 25px"></span>
+      <span class="bar" style="height: 15px"></span>
+    </div>
+    <div class="word">AUREL</div>
+    <div class="tag">Hear differently</div>
+  </div>
+  <script>
+    function hideAurelBoot() {
+      var boot = document.getElementById('aurel-boot');
+      if (!boot) return;
+      boot.style.opacity = '0';
+      setTimeout(function () { boot.style.display = 'none'; }, 420);
+    }
+    window.addEventListener('flutter-first-frame', hideAurelBoot);
+    setTimeout(hideAurelBoot, 12000);
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
